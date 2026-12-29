@@ -1,0 +1,6 @@
+# Optional neural network lessons and labs. Choose a compatible GPU build
+# for your hardware if you need acceleration, or use the Colab runtime.
+-r requirements.txt
+tensorflow
+torch
+torchmetrics

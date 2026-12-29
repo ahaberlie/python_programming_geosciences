@@ -1,5 +1,14 @@
 # Course audit and fix log
 
+## Follow-up review of version_2
+
+The public Pages deployment succeeded on [main at 68d7c24](https://github.com/ahaberlie/python_programming_geosciences/actions/runs/35150314347). The workflow only deploys pushes to main. The previous fixes and answer keys were on version_2. Review the answer key release before merging. The pre-deployment check now inspects internal links, image paths, anchors and unexpected saved chapter errors. To repeat it locally, set BASE_URL to the same value used for the HTML build and run `python check_book.py`.
+
+- Restored the original 499-row Exam 1 CSV in `data/`. Verified that its fields match the two Chapter 8 datasets to rounding precision and that the website download preserves the file. The graded read and random year assignment are unchanged.
+- Clarified range endpoints, spatial joins and tornado start counts, regularization and generalization. Added chapter goals, marked deliberate errors and infinite loops, and corrected Lab 11 scaffolding.
+- Ran both 192-configuration forest searches on the course data. The winning validation F1 was 0.857. The final model scored 0.76 F1 on 100 held-out cases. Updated the saved figures and metrics.
+- Validated 91 notebooks and built 92 pages. Tested Lab 11 with synthetic inputs and Exam 1 with local and downloaded files. These checks do not execute the entire course.
+
 November 22, 2026 · Local working copy of `version_2`
 
 Reviewed the 72 tracked course notebooks and the 72 public course pages, including the landing page. Followed rendered course links and images, checked URLs in notebook source, and proofread prompts and lesson text. [Published course](https://ahaberlie.github.io/python_programming_geosciences/)
