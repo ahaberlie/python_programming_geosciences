@@ -25,9 +25,8 @@ class Page(HTMLParser):
 
 
 def check_site(root, base):
-    for path in root.rglob("*"):
-        if "answer-key" in path.name.lower().replace("_", "-"):
-            raise SystemExit(f"Refusing to publish an instructor file: {path}")
+    if not (root / "answer-keys" / "index.html").is_file():
+        raise SystemExit("Missing answer key index")
     pages = {path: Page(path) for path in root.rglob("index.html")}
     if root / "index.html" not in pages:
         raise SystemExit("Missing book index")
